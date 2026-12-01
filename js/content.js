@@ -53,6 +53,44 @@ window.HB = {
         { h: "Concierge coordination", p: "Our Client Experience and Concierge teams support the handover journey, ensuring the transition from applicant to tenant is seamless, respectful, and well-orchestrated." },
         { h: "Pre-selection walk-throughs", p: "When appropriate, we invite high-quality applicants to a curated walk-through before lease offer, to emotionally engage them and increase pride of tenancy." }
       ],
-      close: ["A great tenancy begins with a thoughtful match.", "We don’t rush it. We get it right."] }
+      close: ["A great tenancy begins with a thoughtful match.", "We don’t rush it. We get it right."] },
+    { id: "market", n: "02", name: "Taking your property to market", img: "glow", pos: "50% 40%", tint: "#12594C", accent: "#F8DF7C",
+      head: "Taking your property to market.",
+      lede: "Great tenants don’t just apply, they’re inspired to.",
+      intro: "At Ènvoque, we treat your property launch like a campaign, not a checklist. Every asset deserves presentation, positioning, and emotional engagement, because the right exposure creates the right result. We invest in visually led, professionally produced photography that tells a lifestyle story, not just a room count. Our team works with lighting, angles, and curated styling to ensure your home is framed as an aspirational rental, designed to attract emotionally engaged applicants.",
+      title: "Here’s how we take your property to market:",
+      cols: 3,
+      blocks: [
+        { h: "Pre-listing preparation", p: "Our Investment Specialist and Marketing Team conduct a final walkthrough to confirm presentation, scent, lighting, and compliance. Styling recommendations and trade support are handled in-house if needed." },
+        { h: "Customised digital advertising", p: "Your property is promoted via premium listings across REA, Domain, the Ènvoque website, social platforms, and other curated channels. Messaging is emotionally led, not just feature based." },
+        { h: "Visual storytelling", p: "We use high-impact photography, brochure-grade layouts, and copywriting that attracts aligned tenant profiles." },
+        { h: "Experience touchpoints", p: "High-value tenants may be walked through personally. This isn’t just an inspection, it’s a hosted experience." },
+        { h: "Immediate listings", p: "When an existing tenant gives notice, your property is reactivated through our internal system and prepared for immediate online launch. With professional photography and brochure assets already on file, we can go live within hours, minimising vacancy and maximising continuity." },
+        { h: "Local and internal database activation", p: "We contact warm prospects through Ènvoque’s tenant database, ensuring applications flow before general launch." }
+      ],
+      extra: "All Ènvoque campaigns are also supported by a custom-designed digital brochure: a branded, interactive asset showcasing your property’s highlights, narrative, and inspection details in a tactile and memorable way.",
+      close: ["We don’t just advertise. We activate.", "Because when your property is positioned with intention, quality follows."] },
+    { id: "presentation", n: "03", name: "Presentation & preparation", img: "marble", pos: "50% 50%", tint: "#0B4F44", accent: "#F8DF7C",
+      head: "Presentation & preparation.",
+      lede: "We know first impressions count.",
+      intro: "A beautifully presented property can directly influence the type of tenant it attracts, the rental return it secures, and the ease of long-term management. We approach this step with intention and precision to ensure your investment achieves the attention and respect it deserves. At Ènvoque, presentation isn’t just about appearances. It’s about performance.",
+      title: "The Ènvoque approach",
+      cols: 2,
+      blocks: [
+        { h: "The Ènvoque approach", p: "We provide personalised guidance to prepare your home so it doesn’t just look good, it feels like a home worth protecting. Tenants who value presentation tend to maintain it." }
+      ],
+      lists: [
+        { h: "We assist you with", li: ["Styling recommendations for emotional connection", "High-impact positioning", "Coordination of cleaning, maintenance and trades", "Pre-market walkthroughs to identify enhancements that elevate value"] }
+      ],
+      close: ["Your property isn’t just being cleaned or checked. It’s being prepared to perform.", "With Ènvoque, that preparation is deliberate, strategic, and stylish. That’s the difference."] },
+    { id: "presentation-checks", n: "03", name: "Presentation & preparation", img: "marble", pos: "50% 50%", tint: "#0B4F44", accent: "#F8DF7C", detailOnly: true,
+      title: "We ask every landlord to consider",
+      cols: 2,
+      blocks: [
+        { h: "Market expectations", p: "Does the property meet the expectations of the market? How does your property stack up against others in your area? Are you expecting premium rent from a tenant, but showing them a property that doesn’t reflect that standard?" },
+        { h: "Appliances, fittings and chattels", p: "Are all appliances, fittings and chattels in working order? Anything provided with the property must be functional. That includes: oven, dishwasher, fridge, air conditioners, fans, exhausts, door handles, garage motors, wardrobe tracks, security systems, clotheslines, blinds, taps, lights, keys, remotes, and more. Addressing these issues early avoids early-tenancy frustrations, minimises disputes, and can often fast-track an ideal application." },
+        { h: "Grounds and gardens", p: "Are the grounds and gardens maintained to inspection-ready standard? Even if future lawn care becomes the tenant’s responsibility, the first impression is yours to set. We ensure the property is shown at its peak, and your inspection photos will become the benchmark the tenant is expected to maintain." },
+        { h: "NSW Residential Tenancies Act requirements", p: "The law requires all rental properties to be clean, fit to live in, and in good repair. While this standard may seem subjective, we encourage landlords to exceed the minimum. Properties that are professionally cleaned, well-presented, and emotionally appealing tend to attract more interest, better tenants, and shorter vacancy periods." }
+      ] }
   ]
 };

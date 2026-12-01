@@ -71,18 +71,20 @@
     /* Each stop is TWO frames on the track: a title frame (image, headline, lede, intro) then a detail frame
        (the titled points and the closing line). Generous type, no cramming. */
     const frames = [];
+    const logical = [...new Set(STOPS.map(s => s.n))];
     STOPS.forEach((s, i) => {
-      frames.push({ stop: i, kind: "title", html: `
+      const si = logical.indexOf(s.n);
+      if (!s.detailOnly) frames.push({ stop: si, kind: "title", html: `
       <article class="stop title" id="stop-${s.id}" style="--tint:${s.tint};--accent:${s.accent};--pos:${s.pos}" aria-label="${esc(s.name)}">
         <div class="svis" aria-hidden="true"><div class="im" data-tlpar style="background-image:url(assets/img/${s.img}.jpg)"></div><span class="big">${s.n}</span></div>
         <div class="stxt">
-          <span class="eyebrow">Step ${s.n} of ${String(STOPS.length).padStart(2, "0")}</span>
+          <span class="eyebrow">Step ${s.n} of ${String(logical.length).padStart(2, "0")}</span>
           <h3 class="pan">${esc(s.head)}</h3>
           <p class="lede ivy">${esc(s.lede)}${s.sub ? ` <em>${esc(s.sub)}</em>` : ""}</p>
           ${s.intro ? `<p class="intro">${esc(s.intro)}</p>` : ""}
         </div>
       </article>` });
-      frames.push({ stop: i, kind: "detail", html: `
+      frames.push({ stop: si, kind: "detail", html: `
       <article class="stop detail" style="--tint:${s.tint};--accent:${s.accent};--cols:${s.cols || 2}" aria-label="${esc(s.name)}, the detail">
         <div class="dwrap">
           <span class="eyebrow">${esc(s.name)}${s.title ? ` · ${esc(s.title)}` : ""}</span>
@@ -90,15 +92,17 @@
             ${(s.blocks || []).map(b => `<div><h4>${esc(b.h)}</h4><p>${esc(b.p)}</p></div>`).join("")}
             ${(s.lists || []).map(l => `<div><h4>${esc(l.h)}</h4><ul>${l.li.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}
           </div>
+          ${s.extra ? `<p class="sextra">${esc(s.extra)}</p>` : ""}
           ${s.close ? `<div class="sclose">${s.close.map(c => `<p>${esc(c)}</p>`).join("")}</div>` : ""}
         </div>
       </article>` });
     });
     tlTrack.innerHTML = frames.map(f => f.html).join("");
     window.__tlFrames = frames;
-    const n = STOPS.length;
+    const LOG = logical.map(nn => STOPS.find(s => s.n === nn)); window.__tlLogical = LOG;
+    const n = LOG.length;
     TL.style.setProperty("--tl-h", (frames.length * 120) + "vh");
-    $(".tl-ticks", TL).innerHTML = STOPS.map((s, i) => `<li style="left:${n > 1 ? (i / (n - 1)) * 100 : 0}%"></li>`).join("");
+    $(".tl-ticks", TL).innerHTML = LOG.map((s, i) => `<li style="left:${n > 1 ? (i / (n - 1)) * 100 : 0}%"></li>`).join("");
   }
   const tlStops = $$(".stop", TL || document), tlNum = $(".tl-n"), tlName = $(".tl-name");
   let tlLast = -1;
@@ -154,9 +158,9 @@
         const cur = Math.round(p * n), si = (window.__tlFrames[cur] || { stop: 0 }).stop;
         /* the house travels continuously: frame progress mapped to stop progress (a stop spans its two frames) */
         const fpos = p * n, fl = Math.min(n, Math.floor(fpos)), ff = fpos - fl, s0 = (window.__tlFrames[fl] || { stop: 0 }).stop, s1 = (window.__tlFrames[Math.min(n, fl + 1)] || { stop: s0 }).stop;
-        const sPos = s0 + (s1 - s0) * ff, S = Math.max(1, STOPS.length - 1);
+        const sPos = s0 + (s1 - s0) * ff, S = Math.max(1, window.__tlLogical.length - 1);
         TL.style.setProperty("--sp2", clamp(sPos / S).toFixed(4));
-        if (si !== tlLast) { tlLast = si; tlNum.textContent = STOPS[si].n; tlName.textContent = STOPS[si].name; }
+        if (si !== tlLast) { tlLast = si; tlNum.textContent = window.__tlLogical[si].n; tlName.textContent = window.__tlLogical[si].name; }
         if (!reduce) $$("[data-tlpar]", TL).forEach(el => { const r = el.parentElement.getBoundingClientRect(); const off = (r.left + r.width / 2 - innerWidth / 2) * -.06; el.style.transform = `translate3d(${off.toFixed(1)}px,0,0)`; });
       } else { tlTrack.style.transform = ""; }
     }

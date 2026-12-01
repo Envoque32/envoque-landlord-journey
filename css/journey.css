@@ -267,11 +267,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--butter);outline-off
 .dwrap .eyebrow{color:var(--accent)}
 .svis{position:relative;overflow:hidden}
 .svis .im{position:absolute;inset:-6%;background-size:cover;background-position:var(--pos,50% 50%);will-change:transform}
-.svis::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.45))}
+.svis::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,30,26,.18) 0%,rgba(0,30,26,.1) 35%,rgba(0,30,26,.72) 100%)}
 .svis .big{position:absolute;left:clamp(16px,2vw,36px);bottom:clamp(60px,9vh,100px);z-index:2;font:700 clamp(90px,15vw,280px)/.8 var(--f-d);letter-spacing:-.06em;color:rgba(255,255,255,.9)}
 .stxt{padding:clamp(96px,14vh,150px) var(--pad) clamp(46px,8vh,80px);display:flex;flex-direction:column;justify-content:center;gap:clamp(12px,2vh,22px);min-width:0}
 .stxt .eyebrow{color:var(--accent)}
-.stxt h3{font-size:min(clamp(30px,4.6vw,86px),calc(((100vw * .55) - 2 * var(--pad)) / 9.4));color:#fff}
+.stxt h3{font-size:min(clamp(28px,4.2vw,80px),calc(((100vw * .55) - 2 * var(--pad)) / 12.4));color:#fff}
 .stxt .lede{font-size:clamp(20px,2vw,34px);max-width:26ch;color:#fff}
 .stxt .lede em{color:var(--accent)}
 .stxt .intro{max-width:56ch;font-size:clamp(14px,1.05vw,17px);color:rgba(255,255,255,.92)}
@@ -281,6 +281,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--butter);outline-off
 .sgrid ul{list-style:none}
 .sgrid li{padding-left:1em;position:relative}
 .sgrid li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.sextra{max-width:78ch;font-size:clamp(14px,1.08vw,18px);line-height:1.55;color:rgba(255,255,255,.92)}
 .sclose{margin-top:clamp(6px,1.4vh,16px);padding-top:clamp(10px,1.6vh,18px);border-top:1px solid rgba(255,255,255,.3)}
 .sclose p{font-family:var(--f-e);font-weight:200;font-size:clamp(20px,2vw,34px);line-height:1.22;letter-spacing:-.02em;color:#fff}
 .sclose p+p{color:var(--accent);margin-top:.35em}
