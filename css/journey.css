@@ -295,6 +295,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--butter);outline-off
   .tl-line,.tl-now{display:none}
   .stop,.stop.title{flex:none;width:100%;height:auto;display:grid;grid-template-columns:1fr}
   .stop.detail{display:block}
+  .stxt h3{font-size:min(44px,calc((100vw - 2 * var(--pad)) / 12.2))}
   .dwrap{padding:clamp(28px,5vh,48px) var(--pad)}
   .svis{height:46vh}
   .stxt{padding:clamp(32px,6vh,56px) var(--pad)}

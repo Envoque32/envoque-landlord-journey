@@ -132,6 +132,70 @@ window.HB = {
         { h: "Cultural touchpoints", li: ["Optional welcome card or gift at key collection", "A 30-day follow-up check-in via SMS or email to ensure smooth settling-in", "Initial inspection benchmark explained so tenants understand expectations from day one"] }
       ],
       extra: "Our process helps tenants feel seen and respected, which often translates to better care of your property over time.",
-      close: ["This isn’t just onboarding, it’s relationship building.", "At Ènvoque, we treat lease sign-up and induction as a critical brand moment, ensuring every tenant walks away clear, confident, and aligned with a curated Welcome Pack."] }
+      close: ["This isn’t just onboarding, it’s relationship building.", "At Ènvoque, we treat lease sign-up and induction as a critical brand moment, ensuring every tenant walks away clear, confident, and aligned with a curated Welcome Pack."] },
+    { id: "inspections", n: "06", name: "Routine inspections", img: "face", pos: "50% 40%", tint: "#0E5A4E", accent: "#CFE9DF",
+      head: "Routine inspections.",
+      lede: "One of the most powerful tools we have to protect your investment and keep tenants engaged and accountable.",
+      title: "Our inspection schedule and what we look for",
+      cols: 3,
+      lists: [
+        { h: "Our inspection schedule", li: ["First inspection: within 6 to 8 weeks of tenancy commencement (not 3 months, we bring it forward to catch any early red flags or settle-in issues)", "Ongoing inspections: every 6 months thereafter (or more frequently by request or need)"] },
+        { h: "What we look for", li: ["General cleanliness and upkeep", "Signs of damage or misuse", "Minor maintenance required (before it becomes costly)", "Tenant care and compliance with lease terms", "Potential opportunities to improve rental yield or value"] },
+        { h: "How we report", li: ["Digital reports with date-stamped photography", "Visual highlights of key areas (kitchens, bathrooms, flooring, outdoor)", "Commentary on tenant care, maintenance required, and action points", "PDF or app-based summary emailed to you with optional video snapshot"] }
+      ] },
+    { id: "inspections-detail", n: "06", name: "Routine inspections", img: "face", pos: "50% 40%", tint: "#0E5A4E", accent: "#CFE9DF", detailOnly: true,
+      title: "Technology, transparency and added value",
+      cols: 3,
+      lists: [
+        { h: "Our technology", li: ["Inspections are conducted using industry-grade apps with voice notes, image tags, and issue flagging", "Our reporting software syncs with your landlord file, giving you a digital record over the life of the tenancy"] },
+        { h: "Tenant transparency", li: ["Tenants are given ample notice and clear expectations", "They are invited to be present and raise any concerns directly", "Inspection results are shared with them when appropriate, helping everyone stay informed."] },
+        { h: "Added value", li: ["We use inspections not only to check the property, but to strengthen relationships with tenants", "This reduces conflict, improves communication, and often results in lease renewals or referrals"] }
+      ],
+      close: ["At Ènvoque, inspections are more than just compliance.", "They’re proactive protection, designed to help you feel confident in your asset, long before the lease ends."] },
+    { id: "end-tenancy", n: "07", name: "End of tenancy", img: "boat", pos: "50% 50%", tint: "#0D5448", accent: "#FBC9B8",
+      head: "End of tenancy.",
+      lede: "The end of a tenancy is just as important as the beginning.",
+      intro: "At Ènvoque, we manage this transition with clarity, structure, and empathy to ensure a smooth outcome for both landlord and tenant.",
+      title: "When a tenant gives notice and preparing for re-lease",
+      cols: 2,
+      lists: [
+        { h: "When a tenant gives notice", li: ["We confirm the vacate date and any conditions in writing", "Your property is automatically relisted unless you instruct otherwise", "Professional photography and inspection data are reviewed to update advertising if needed", "We guide tenants through a vacate checklist, helping to reduce disputes and ensure cleanliness"] },
+        { h: "Preparing for re-lease", li: ["We arrange access for early advertising inspections (with tenant cooperation)", "We assess current condition and suggest minor improvements if market expectations have shifted", "We offer you updated market feedback on pricing, timing, and tenant interest"] }
+      ] },
+    { id: "end-tenancy-final", n: "07", name: "End of tenancy", img: "boat", pos: "50% 50%", tint: "#0D5448", accent: "#FBC9B8", detailOnly: true,
+      title: "Final inspection and bond claims",
+      cols: 2,
+      lists: [
+        { h: "Final inspection process", li: ["Scheduled after the property is vacated, and keys are returned", "Entry Condition Report is used as the baseline for assessment", "We check all appliances, surfaces, fittings, gardens, and hidden areas (e.g. behind doors, inside cupboards)", "Tenants are provided with a detailed report and any claims to be made"] },
+        { h: "Bond and damage claims", li: ["We calculate any deductions for unpaid rent, cleaning, repairs, final invoices (such as water) or replacements (excluding fair wear and tear)", "Tenants are notified in writing and given an opportunity to respond", "Claims are submitted through the NSW Rental Bonds Online platform", "In cases of dispute, we prepare a full file to assist in Tribunal submission"] }
+      ] },
+    { id: "end-tenancy-wear", n: "07", name: "End of tenancy", img: "boat", pos: "50% 50%", tint: "#0D5448", accent: "#FBC9B8", detailOnly: true,
+      title: "Fair wear and tear, and the turnaround",
+      cols: 3,
+      lists: [
+        { h: "Fair wear and tear (not claimable)", li: ["Faded curtains, worn flooring, light paint marks, loose handles from use"] },
+        { h: "Tenant damage (claimable)", li: ["Stains, broken glass, torn blinds, pet damage, unapproved paint, holes in walls"] },
+        { h: "Post-tenancy turnaround", li: ["We coordinate any cleaning or repairs required between tenancies", "We keep vacancy minimal by pre-advertising wherever possible", "We offer feedback and options if a refresh or upgrade is advisable"] }
+      ],
+      close: ["The goal: hand over the keys to the next tenant with your investment protected, your experience seamless, and your income uninterrupted."] },
+    { id: "maintenance", n: "08", name: "Maintenance & repairs", img: "glow", pos: "50% 50%", tint: "#0A4A40", accent: "#B9DDF5",
+      head: "Maintenance & repairs.",
+      lede: "Great tenants deserve great service.",
+      intro: "Your investment deserves proactive care. At Ènvoque, we take maintenance seriously because it’s one of the most influential factors in tenant satisfaction, asset protection, and long-term property performance.",
+      title: "Our approach to maintenance includes",
+      cols: 2,
+      lists: [
+        { h: "Our approach to maintenance includes", li: ["Prompt response: Tenants can lodge maintenance requests directly through our app or email, 24/7", "Live triage: Our team assesses urgency, risk, and lease obligations before approving or escalating", "Landlord consultation: Non-urgent repairs are quoted and submitted for your approval before being scheduled", "Pre-qualified trades: We work with a vetted list of licensed, insured, and reliability-rated tradespeople to ensure work is completed professionally and promptly"] },
+        { h: "Types of repairs we manage", li: ["General wear and tear (e.g. leaking taps, broken handles, appliance faults)", "Emergency repairs (e.g. burst pipes, power outages, no hot water, severe leaks)", "Preventative maintenance (e.g. gutter cleans, smoke alarm checks, pest treatment)", "Specialist trades (e.g. electricians, plumbers, handypersons, roofers)"] }
+      ] },
+    { id: "maintenance-detail", n: "08", name: "Maintenance & repairs", img: "glow", pos: "50% 50%", tint: "#0A4A40", accent: "#B9DDF5", detailOnly: true,
+      title: "After hours, transparency and why it matters",
+      cols: 3,
+      lists: [
+        { h: "After-hours protocol", li: ["Tenants are provided a clear list of what qualifies as an emergency", "Emergency trade partners are on standby for urgent callouts", "All emergency actions are followed up the next business day with you"] },
+        { h: "Transparency for landlords", li: ["Every job is logged in our system with time/date stamps", "Invoices, photos, and contractor notes are uploaded to your owner portal", "You’ll receive real-time email or app updates as jobs progress"] },
+        { h: "Maintenance matters, here’s why", li: ["Well-maintained properties attract longer tenancies and fewer disputes", "Attending to minor issues early prevents costly breakdowns later", "Tenants feel respected and respond with care, communication, and renewal loyalty"] }
+      ],
+      close: ["At Ènvoque, maintenance isn’t reactive. It’s relational.", "It’s how we protect your asset, reduce risk, and honour both the landlord and tenant experience."] }
   ]
 };
