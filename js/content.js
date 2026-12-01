@@ -36,5 +36,23 @@ window.HB = {
     "Internal collaboration across Sales, Wealth, Concierge and Trades",
     "LEGENDS moments that anchor the relationship"
   ],
-  regions: ["Newcastle", "Lake Macquarie", "Maitland & The Hunter Valley", "Central Coast", "Port Stephens"]
+  regions: ["Newcastle", "Lake Macquarie", "Maitland & The Hunter Valley", "Central Coast", "Port Stephens"],
+  /* The tenancy timeline. One object per stop; every stop renders through the same template.
+     blocks: [ {h:"HEADING", p:"text"} ... ]  lists: [ {h:"HEADING", li:[...]} ... ] */
+  stops: [
+    { id: "tenant", n: "01", name: "Finding the right tenant", img: "dusk", pos: "50% 50%", tint: "#0E5A4E", accent: "#CFE9DF",
+      head: "Finding the right tenant.",
+      lede: "The right tenant can turn a property into a long-term win.",
+      sub: "…the wrong one can do the opposite.",
+      intro: "At Ènvoque, we don’t leave that to chance. Tenant selection is emotional, not just operational. We believe in placing people who will treat your investment like their own.",
+      title: "Our process includes:",
+      blocks: [
+        { h: "Strategic positioning", p: "We position your property in the market to attract strong applicants from the outset, not just filter from the back." },
+        { h: "Emotional marketing", p: "Every ad, brochure, and image is designed to resonate with the right person, so you don’t just get more applications, you get better ones." },
+        { h: "Application screening", p: "Our process reviews not just income and references, but reliability, behavioural history, and cultural alignment. We use national tenancy databases, conduct personal interviews, and assess how the applicant fits the property and your long-term goals." },
+        { h: "Concierge coordination", p: "Our Client Experience and Concierge teams support the handover journey, ensuring the transition from applicant to tenant is seamless, respectful, and well-orchestrated." },
+        { h: "Pre-selection walk-throughs", p: "When appropriate, we invite high-quality applicants to a curated walk-through before lease offer, to emotionally engage them and increase pride of tenancy." }
+      ],
+      close: ["A great tenancy begins with a thoughtful match.", "We don’t rush it. We get it right."] }
+  ]
 };

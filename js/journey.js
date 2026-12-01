@@ -63,6 +63,46 @@
   if (mom.length) showMoment(0);
 
 
+
+  /* ---------- tenancy timeline (pinned horizontal track, same dwell-and-glide as the Brand Guide pillars) ---------- */
+  const TL = $("#tenancy"), tlTrack = $("#tltrack"), STOPS = (window.HB && window.HB.stops) || [];
+  const esc = s => String(s).replace(/[&<>]/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[m]));
+  if (TL && tlTrack) {
+    /* Each stop is TWO frames on the track: a title frame (image, headline, lede, intro) then a detail frame
+       (the titled points and the closing line). Generous type, no cramming. */
+    const frames = [];
+    STOPS.forEach((s, i) => {
+      frames.push({ stop: i, kind: "title", html: `
+      <article class="stop title" id="stop-${s.id}" style="--tint:${s.tint};--accent:${s.accent};--pos:${s.pos}" aria-label="${esc(s.name)}">
+        <div class="svis" aria-hidden="true"><div class="im" data-tlpar style="background-image:url(assets/img/${s.img}.jpg)"></div><span class="big">${s.n}</span></div>
+        <div class="stxt">
+          <span class="eyebrow">Step ${s.n} of ${String(STOPS.length).padStart(2, "0")}</span>
+          <h3 class="pan">${esc(s.head)}</h3>
+          <p class="lede ivy">${esc(s.lede)}${s.sub ? ` <em>${esc(s.sub)}</em>` : ""}</p>
+          ${s.intro ? `<p class="intro">${esc(s.intro)}</p>` : ""}
+        </div>
+      </article>` });
+      frames.push({ stop: i, kind: "detail", html: `
+      <article class="stop detail" style="--tint:${s.tint};--accent:${s.accent};--cols:${s.cols || 2}" aria-label="${esc(s.name)}, the detail">
+        <div class="dwrap">
+          <span class="eyebrow">${esc(s.name)}${s.title ? ` · ${esc(s.title)}` : ""}</span>
+          <div class="sgrid">
+            ${(s.blocks || []).map(b => `<div><h4>${esc(b.h)}</h4><p>${esc(b.p)}</p></div>`).join("")}
+            ${(s.lists || []).map(l => `<div><h4>${esc(l.h)}</h4><ul>${l.li.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}
+          </div>
+          ${s.close ? `<div class="sclose">${s.close.map(c => `<p>${esc(c)}</p>`).join("")}</div>` : ""}
+        </div>
+      </article>` });
+    });
+    tlTrack.innerHTML = frames.map(f => f.html).join("");
+    window.__tlFrames = frames;
+    const n = STOPS.length;
+    TL.style.setProperty("--tl-h", (frames.length * 120) + "vh");
+    $(".tl-ticks", TL).innerHTML = STOPS.map((s, i) => `<li style="left:${n > 1 ? (i / (n - 1)) * 100 : 0}%"></li>`).join("");
+  }
+  const tlStops = $$(".stop", TL || document), tlNum = $(".tl-n"), tlName = $(".tl-name");
+  let tlLast = -1;
+
   /* ---------- investment specialist: lists + regions ---------- */
   const HBd = window.HB || {};
   const fill = (id, arr) => { const el = $(id); if (el) el.innerHTML = (arr || []).map(t => `<li>${t}</li>`).join(""); };
@@ -101,6 +141,25 @@
     const cr = secs[cur].getBoundingClientRect(); chapbar.style.setProperty("--p", clamp(-cr.top / Math.max(1, cr.height - vh)).toFixed(3));
 
     if (spImg && !reduce) { const hr = spImg.parentElement.getBoundingClientRect(); if (hr.bottom > -100 && hr.top < vh + 100) spImg.style.transform = `translate3d(0,${((hr.top + hr.height / 2 - vh / 2) * -.1).toFixed(1)}px,0)`; }
+
+
+    // tenancy timeline: scroll drives horizontal travel on desktop, with a hold on each stop then a glide to the next
+    if (TL && tlStops.length) {
+      if (!isMobile()) {
+        const raw = sectionProgress(TL), n = tlStops.length - 1, dist = tlTrack.scrollWidth - innerWidth;
+        const seg = raw * n, i0 = Math.min(Math.max(n - 1, 0), Math.floor(seg)), f = seg - i0, HOLD = .34, t = clamp((f - HOLD) / (1 - 2 * HOLD)), e = t * t * t * (t * (t * 6 - 15) + 10);
+        const p = n === 0 ? 0 : (raw >= 1 ? 1 : (i0 + e) / n);
+        tlTrack.style.transform = `translate3d(${(-p * dist).toFixed(1)}px,0,0)`;
+        TL.style.setProperty("--tp", p.toFixed(4));
+        const cur = Math.round(p * n), si = (window.__tlFrames[cur] || { stop: 0 }).stop;
+        /* the house travels continuously: frame progress mapped to stop progress (a stop spans its two frames) */
+        const fpos = p * n, fl = Math.min(n, Math.floor(fpos)), ff = fpos - fl, s0 = (window.__tlFrames[fl] || { stop: 0 }).stop, s1 = (window.__tlFrames[Math.min(n, fl + 1)] || { stop: s0 }).stop;
+        const sPos = s0 + (s1 - s0) * ff, S = Math.max(1, STOPS.length - 1);
+        TL.style.setProperty("--sp2", clamp(sPos / S).toFixed(4));
+        if (si !== tlLast) { tlLast = si; tlNum.textContent = STOPS[si].n; tlName.textContent = STOPS[si].name; }
+        if (!reduce) $$("[data-tlpar]", TL).forEach(el => { const r = el.parentElement.getBoundingClientRect(); const off = (r.left + r.width / 2 - innerWidth / 2) * -.06; el.style.transform = `translate3d(${off.toFixed(1)}px,0,0)`; });
+      } else { tlTrack.style.transform = ""; }
+    }
 
     // header and rail follow the surface underneath (dark ink on pale sections, white elsewhere)
     { const probe = 34; const onLight = LIGHT.some(el => { const r = el.getBoundingClientRect(); return r.top <= probe && r.bottom >= probe; });
