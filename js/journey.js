@@ -47,6 +47,21 @@
   exlist.addEventListener("click", e => { const b = e.target.closest("button"); if (b) showFee(+b.dataset.i); });
   if (fees.length) showFee(0);
 
+
+  /* ---------- experience wheel ---------- */
+  const mom = (window.HB && window.HB.moments) || [], xplist = $("#xplist"), xpout = $(".xpout");
+  xplist.innerHTML = mom.map((m, i) => `<li><button type="button" data-i="${i}" aria-pressed="${i === 0}"><b>${String(i + 1).padStart(2, "0")}</b><span>${m.t}</span></button></li>`).join("");
+  const xpBtns = $$("button", xplist);
+  function showMoment(i) {
+    const m = mom[i]; if (!m) return;
+    xpBtns.forEach((b, k) => b.setAttribute("aria-pressed", String(k === i)));
+    $("#xpn").textContent = String(i + 1).padStart(2, "0"); $("#xph").textContent = m.t; $("#xpd").textContent = m.d;
+    $("#xparc").style.strokeDasharray = (i + 1) + " " + (mom.length - i);
+    xpout.classList.remove("swap"); void xpout.offsetWidth; xpout.classList.add("swap");
+  }
+  xplist.addEventListener("click", e => { const b = e.target.closest("button"); if (b) showMoment(+b.dataset.i); });
+  if (mom.length) showMoment(0);
+
   /* ---------- reveals ---------- */
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { threshold: .14, rootMargin: "0px 0px -6% 0px" });
   $$(".reveal").forEach(el => io.observe(el));

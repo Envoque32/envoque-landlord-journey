@@ -13,5 +13,13 @@ window.HB = {
     { n: "09", t: "Disbursement fee", d: "Charged if Ènvoque pays outgoings (e.g., water, council rates, strata levies) on your behalf and reimburses from rent collected.", tag: "If applicable" },
     { n: "10", t: "EOFY statement fee (not a ‘statement’)", d: "For a collated end-of-financial-year summary of all income and expenses, formatted for tax reporting. Make no mistake, there is an EOFY statement, and then there are tactical financial packages.", tag: "Yearly" },
     { n: "11", t: "Furnishings catalogue / inventory report", d: "Detailed documentation of contents for fully furnished homes, often used for insurance protection and tenant onboarding.", tag: "Furnished homes" }
+  ],
+  moments: [
+    { t: "Welcome Experience Moments", d: "Curated emotional and human-first moments, designed to make every client feel acknowledged, appreciated, and remembered." },
+    { t: "Anniversary Recognition", d: "Reminders that you’re not just a client. You’re part of something thoughtful, elegant, and people-focused." },
+    { t: "Milestone Gifting", d: "Birthday gestures, property milestone gifts, and personalised experience packs. We don’t wait for celebration, we create it." },
+    { t: "Tailored Lifestyle Invitations", d: "A specially curated range of over 3000 experiences designed by Ènvoque." },
+    { t: "LEGENDS Rewards & Event Access", d: "Our signature recognition program, which rewards respectful tenants and celebrates exceptional landlords." },
+    { t: "Quarterly Investor Nights & Private Dinners", d: "An invitation to an investor night, and a rhythm of trust, emotional care, and considered moments." }
   ]
 };
