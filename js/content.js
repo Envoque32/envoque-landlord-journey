@@ -91,6 +91,47 @@ window.HB = {
         { h: "Appliances, fittings and chattels", p: "Are all appliances, fittings and chattels in working order? Anything provided with the property must be functional. That includes: oven, dishwasher, fridge, air conditioners, fans, exhausts, door handles, garage motors, wardrobe tracks, security systems, clotheslines, blinds, taps, lights, keys, remotes, and more. Addressing these issues early avoids early-tenancy frustrations, minimises disputes, and can often fast-track an ideal application." },
         { h: "Grounds and gardens", p: "Are the grounds and gardens maintained to inspection-ready standard? Even if future lawn care becomes the tenant’s responsibility, the first impression is yours to set. We ensure the property is shown at its peak, and your inspection photos will become the benchmark the tenant is expected to maintain." },
         { h: "NSW Residential Tenancies Act requirements", p: "The law requires all rental properties to be clean, fit to live in, and in good repair. While this standard may seem subjective, we encourage landlords to exceed the minimum. Properties that are professionally cleaned, well-presented, and emotionally appealing tend to attract more interest, better tenants, and shorter vacancy periods." }
-      ] }
+      ] },
+    { id: "application", n: "04", name: "Application process", img: "violet", pos: "50% 50%", tint: "#0E5A4E", accent: "#FAD0E2",
+      head: "Application process.",
+      lede: "Tenant applications are the gateway to everything that follows.",
+      intro: "Every application is carefully reviewed not only for compliance, but for lifestyle alignment, financial reliability, and behavioural signals that help us place tenants who are house-proud, respectful, and consistent. So at Ènvoque, we don’t treat them as paperwork. We treat them as early performance screening tools.",
+      title: "What our application process includes",
+      cols: 2,
+      blocks: [
+        { h: "Identity verification", p: "Valid government ID, visa status if applicable, and proof of legal right to rent." },
+        { h: "Employment & income checks", p: "We verify pay slips, employment letters, and conduct employer reference calls to confirm financial stability." },
+        { h: "Rental history", p: "We seek written references and conduct direct calls to former property managers to understand prior conduct, payment timeliness, and property condition upon exit." },
+        { h: "Tenancy database checks", p: "We screen every applicant against national databases (e.g., TICA or NTD) for past breaches, Tribunal listings, or red flags." }
+      ] },
+    { id: "application-further", n: "04", name: "Application process", img: "violet", pos: "50% 50%", tint: "#0E5A4E", accent: "#FAD0E2", detailOnly: true,
+      title: "But we go further",
+      cols: 2,
+      lists: [
+        { h: "But we go further", li: ["We assess communication quality and response times during the application process.", "We consider the suitability of the applicant’s lifestyle to your property (e.g., family home vs city pad).", "We involve our Client Experience team for final screening, bringing a human lens to what can otherwise be a form-based process."] },
+        { h: "Multi-applicant assessments", li: ["Rent-to-income ratio", "Stability of tenancy request (long-term vs short-term)", "Overall presentation and responsiveness", "References and behavioural cues"] },
+        { h: "Documentation standards: every successful applicant is required to", li: ["Sign their lease digitally through our system", "Pay the bond and initial rent in full before keys are handed over", "Acknowledge and agree to house rules, maintenance responsibilities, and the presentation standard outlined at induction"] }
+      ],
+      extra: "In competitive scenarios, we don’t just choose ‘the first’. We choose ‘the best’. We compare application strengths across key factors including those above.",
+      close: ["Our goal: not just to fill your property, but to secure a tenant who adds value to it.", "We protect your peace of mind with process, insight, and a curated lens on every application."] },
+    { id: "lease", n: "05", name: "Lease sign-up & tenant induction", img: "dancer", pos: "50% 50%", tint: "#0A4A40", accent: "#F8DF7C",
+      head: "Lease sign-up & tenant induction.",
+      lede: "Once your ideal tenant is selected, the experience doesn’t just begin. It’s formally activated.",
+      title: "Lease documentation and financial onboarding",
+      cols: 2,
+      lists: [
+        { h: "Lease documentation", li: ["Leases are issued via secure digital platforms for instant, trackable signing", "Bond lodgement is processed immediately in accordance with NSW legislation", "Rent commencement date and method of payment are confirmed upfront"] },
+        { h: "Financial onboarding", li: ["Tenants must pay their bond and first two weeks’ rent in advance", "Direct debit or automated Ailo payments are set up before key handover", "A traditional trust account option is provided", "Payment cycles are locked in and explained clearly, avoiding confusion"] }
+      ] },
+    { id: "lease-induction", n: "05", name: "Lease sign-up & tenant induction", img: "dancer", pos: "50% 50%", tint: "#0A4A40", accent: "#F8DF7C", detailOnly: true,
+      title: "Induction and touchpoints",
+      cols: 3,
+      lists: [
+        { h: "Induction pack", li: ["Key contacts (PM, after-hours emergency team, maintenance concierge)", "Rent policy & arrears process", "Routine inspection calendar", "Property-specific notes (bin days, utility metering, etc.)", "Strata Bylaws if in a strata complex", "Tenant information statement"] },
+        { h: "Connection & utility assistance", li: ["Access to our Home Now concierge to assist with energy, internet, and water setups", "Optional fast-track move-in coordination for premium tenancies"] },
+        { h: "Cultural touchpoints", li: ["Optional welcome card or gift at key collection", "A 30-day follow-up check-in via SMS or email to ensure smooth settling-in", "Initial inspection benchmark explained so tenants understand expectations from day one"] }
+      ],
+      extra: "Our process helps tenants feel seen and respected, which often translates to better care of your property over time.",
+      close: ["This isn’t just onboarding, it’s relationship building.", "At Ènvoque, we treat lease sign-up and induction as a critical brand moment, ensuring every tenant walks away clear, confident, and aligned with a curated Welcome Pack."] }
   ]
 };
