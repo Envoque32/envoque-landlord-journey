@@ -62,9 +62,28 @@
   xplist.addEventListener("click", e => { const b = e.target.closest("button"); if (b) showMoment(+b.dataset.i); });
   if (mom.length) showMoment(0);
 
+
+  /* ---------- investment specialist: lists + regions ---------- */
+  const HBd = window.HB || {};
+  const fill = (id, arr) => { const el = $(id); if (el) el.innerHTML = (arr || []).map(t => `<li>${t}</li>`).join(""); };
+  fill("#splist-does", HBd.does); fill("#splist-how", HBd.how);
+  const rgl = $("#rglist");
+  if (rgl) {
+    rgl.innerHTML = (HBd.regions || []).map((r, i) => `<button type="button" data-i="${i}" aria-pressed="false">${r}</button>`).join("");
+    rgl.addEventListener("click", e => {
+      const b = e.target.closest("button"); if (!b) return;
+      const on = b.getAttribute("aria-pressed") === "true";
+      $$("button", rgl).forEach(x => x.setAttribute("aria-pressed", "false"));
+      if (!on) b.setAttribute("aria-pressed", "true");
+    });
+  }
+
   /* ---------- reveals ---------- */
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { threshold: .14, rootMargin: "0px 0px -6% 0px" });
   $$(".reveal").forEach(el => io.observe(el));
+
+
+  const spImg = $(".sp-img");
 
   /* ---------- scroll loop ---------- */
   const chapname = $("#chapname"), chapbar = $(".chapnow b i"), topbar = $(".top");
@@ -80,6 +99,8 @@
     let cur = 0; secs.forEach((s, i) => { if (s.getBoundingClientRect().top < vh * .5) cur = i; });
     chapname.textContent = secs[cur].dataset.name; railA.forEach((a, i) => a.classList.toggle("is-on", i === cur));
     const cr = secs[cur].getBoundingClientRect(); chapbar.style.setProperty("--p", clamp(-cr.top / Math.max(1, cr.height - vh)).toFixed(3));
+
+    if (spImg && !reduce) { const hr = spImg.parentElement.getBoundingClientRect(); if (hr.bottom > -100 && hr.top < vh + 100) spImg.style.transform = `translate3d(0,${((hr.top + hr.height / 2 - vh / 2) * -.1).toFixed(1)}px,0)`; }
 
     // header and rail follow the surface underneath (dark ink on pale sections, white elsewhere)
     { const probe = 34; const onLight = LIGHT.some(el => { const r = el.getBoundingClientRect(); return r.top <= probe && r.bottom >= probe; });

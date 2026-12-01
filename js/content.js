@@ -21,5 +21,20 @@ window.HB = {
     { t: "Tailored Lifestyle Invitations", d: "A specially curated range of over 3000 experiences designed by Ènvoque." },
     { t: "LEGENDS Rewards & Event Access", d: "Our signature recognition program, which rewards respectful tenants and celebrates exceptional landlords." },
     { t: "Quarterly Investor Nights & Private Dinners", d: "An invitation to an investor night, and a rhythm of trust, emotional care, and considered moments." }
-  ]
+  ],
+  does: [
+    "Lease coordination with emotional EQ and legal precision",
+    "Maintenance management that prioritises protection and dignity",
+    "Tenant relationships built on trust, clarity, and mutual respect",
+    "Compliance, reporting, and performance delivered through live Ailo tracking",
+    "Early intervention and prevention strategies to avoid costly disruptions"
+  ],
+  how: [
+    "Structured onboarding to build confidence from day one",
+    "Transparent comms via Ailo",
+    "A rhythm of reviews, reminders and respect",
+    "Internal collaboration across Sales, Wealth, Concierge and Trades",
+    "LEGENDS moments that anchor the relationship"
+  ],
+  regions: ["Newcastle", "Lake Macquarie", "Maitland & The Hunter Valley", "Central Coast", "Port Stephens"]
 };
