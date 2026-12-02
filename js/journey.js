@@ -107,6 +107,24 @@
   const tlStops = $$(".stop", TL || document), tlNum = $(".tl-n"), tlName = $(".tl-name");
   let tlLast = -1;
 
+
+  /* ---------- protection: what-if picker ---------- */
+  const PR = (window.HB && window.HB.protect) || null;
+  if (PR && $("#prlist")) {
+    const ex = s => String(s).replace(/[&<>]/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[m]));
+    $("#prlede").textContent = PR.lede; $("#prclose1").textContent = PR.close[0]; $("#prclose2").textContent = PR.close[1];
+    const list = $("#prlist"), ptag = $("#prtag"), ph = $("#prh"), pbody = $("#prbody");
+    list.innerHTML = PR.cards.map((c, i) => `<button type="button" role="listitem" aria-pressed="${i === 0}" data-i="${i}"><b>${String(i + 1).padStart(2, "0")}</b><span>${ex(c.q)}</span></button>`).join("");
+    const show = i => {
+      const c = PR.cards[i]; ptag.textContent = c.tag; ph.textContent = c.h;
+      pbody.style.animation = "none"; void pbody.offsetWidth; pbody.style.animation = "";
+      pbody.innerHTML = (c.p ? `<p>${ex(c.p)}</p>` : "") + (c.li ? `<ul>${c.li.map(x => `<li>${ex(x)}</li>`).join("")}</ul>` : "") + (c.p2 ? `<p class="${c.id === "ncat" || c.id === "garden" || c.id === "mould" ? "after" : ""}">${ex(c.p2)}</p>` : "");
+      $$("button", list).forEach((b, k) => b.setAttribute("aria-pressed", String(k === i)));
+    };
+    list.addEventListener("click", e => { const b = e.target.closest("button"); if (b) show(+b.dataset.i); });
+    show(0);
+  }
+
   /* ---------- investment specialist: lists + regions ---------- */
   const HBd = window.HB || {};
   const fill = (id, arr) => { const el = $(id); if (el) el.innerHTML = (arr || []).map(t => `<li>${t}</li>`).join(""); };

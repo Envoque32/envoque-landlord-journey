@@ -197,5 +197,40 @@ window.HB = {
         { h: "Maintenance matters, here’s why", li: ["Well-maintained properties attract longer tenancies and fewer disputes", "Attending to minor issues early prevents costly breakdowns later", "Tenants feel respected and respond with care, communication, and renewal loyalty"] }
       ],
       close: ["At Ènvoque, maintenance isn’t reactive. It’s relational.", "It’s how we protect your asset, reduce risk, and honour both the landlord and tenant experience."] }
-  ]
+  ],
+  /* Chapter 6: Landlord protection. Eight "what if" cards. Every answer is built from the printed handbook only. */
+  protect: {
+    lede: "Even with meticulous screening and well-managed tenancies, risk is always part of owning an investment property. At Ènvoque, we believe in preparing for the unexpected, not reacting to it.",
+    close: ["At Ènvoque, landlord protection isn’t an afterthought. It’s baked into our systems, our communication, and our culture.", "We don’t just react to problems. We help you prevent them before they cost you."],
+    cards: [
+      { id: "arrears", q: "What if the rent is late?", h: "Arrears risk management", tag: "Page 33",
+        li: ["We action rent arrears immediately with a zero-tolerance policy.", "Our rent tracking systems notify us within hours of a missed payment.", "You are updated regularly and we work to protect your income while remaining legally compliant."] },
+      { id: "damage", q: "What if there’s damage?", h: "Insurance claim support", tag: "Page 33",
+        li: ["We photograph all damage with timestamps and create thorough file notes.", "In the event of malicious damage or major breach, we can provide a police event number where needed.", "Our team helps coordinate quotes, statements, and documentation for insurance lodgements."] },
+      { id: "insurance", q: "What insurance should I hold?", h: "Landlord insurance guidance", tag: "Page 33",
+        p: "We strongly recommend every landlord holds a comprehensive landlord insurance policy that includes:",
+        li: ["Cover for loss of rent due to tenant default or Tribunal-ordered termination", "Damage caused by tenants (intentional or accidental)", "Malicious damage and theft", "Legal liability coverage"],
+        p2: "We can connect you with reputable providers, or review your current policy with you to ensure it meets the needs of your specific property type." },
+      { id: "emergency", q: "What if a pipe bursts at night?", h: "Emergency preparedness", tag: "Page 33",
+        li: ["Emergency maintenance protocols (like after-hours burst pipes or no hot water) are in place and explained to tenants at induction.", "We have pre-vetted trades on standby to prevent damage escalation and support swift recovery."] },
+      { id: "ncat", q: "What if it goes to the Tribunal?", h: "NCAT representation", tag: "Pages 34 and 35",
+        p: "At Ènvoque, we offer full-service representation and support throughout the NSW Civil and Administrative Tribunal (NCAT) process. Our internal files are already Tribunal-ready: well-documented, compliant, and backed by digital records.",
+        li: ["Prepare a comprehensive evidence file, including signed leases, entry and exit reports, breach notices, communications, photos, and rent ledgers", "Serve all legally required notices within statutory timelines", "Lodge the application to NCAT on your behalf (with correct grounds, evidence, and fee payments)", "Represent you in person or virtually at the Tribunal", "Collaborate with legal advisors or tenancy specialists in complex cases"],
+        p2: "NCAT isn’t just about winning. It’s about protecting your time, income, and investment." },
+      { id: "garden", q: "What if the garden gets away?", h: "Gardens and lawns", tag: "Page 37",
+        p: "Unless otherwise agreed, tenants are responsible for regular lawn mowing, light weeding, watering (if permitted), and keeping pathways tidy. Landlords remain responsible for structural maintenance and larger horticultural works (e.g. hedge trimming, tree pruning, gutter clearing, irrigation systems).",
+        li: ["Presentation baseline matters: the condition of lawns and gardens at the start of tenancy becomes the standard the tenant is expected to maintain", "Bundling services: we can include professional garden maintenance in the weekly rent and coordinate seasonal visits through our trade partners", "Tenants receive a pre-move-in garden condition report with photos"],
+        p2: "With Ènvoque, curb appeal isn’t an afterthought. It’s a leasing lever." },
+      { id: "pets", q: "What if they ask for a pet?", h: "Pets", tag: "Page 39",
+        li: ["All pet requests must be submitted in writing by the tenant using the official Pet Request Form, available via NSW Fair Trading.", "You may refuse with written justification (e.g. small unit, allergies, pet restrictions in strata).", "Pet requests must be responded to within 21 days with written justification, or they will be automatically approved under NSW legislation.", "If accepted, pet conditions can be included in the lease (e.g. flea treatment, outdoor-only agreement, number of animals).", "You may request professional cleaning or pest treatment at vacate if pet damage is identified."] },
+      { id: "pests", q: "What if there are pests?", h: "Pests", tag: "Page 39",
+        p: "Landlords must ensure the property is pest-free at the start of tenancy. Once the tenancy begins:",
+        li: ["Tenants must report infestations promptly.", "Pest issues caused by structural faults remain the landlord’s responsibility.", "Infestations due to neglect or lifestyle habits (e.g. excess rubbish) may be tenant liability."],
+        p2: "We assist with ongoing pest control coordination and advise both parties on fair solutions when the cause is unclear." },
+      { id: "mould", q: "What if mould appears?", h: "Mould", tag: "Page 39",
+        p: "Mould is classified as a health hazard and must be addressed urgently.",
+        li: ["Landlord: fix leaks, dampness, or ventilation faults that cause mould, and provide adequate airflow and extractor fans where required.", "Tenant: keep the property clean and well-ventilated (open windows, use fans), wipe condensation and prevent moisture buildup, and report mould early before it worsens."],
+        p2: "Our goal is always balanced: protect the property, support tenant wellbeing, and stay fully aligned with current legislation." }
+    ]
+  }
 };

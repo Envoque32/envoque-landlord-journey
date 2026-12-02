@@ -303,6 +303,44 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--butter);outline-off
   #tenancy .pbar{display:none}
 }
 
+
+/* ---------- 6 LANDLORD PROTECTION (charcoal: calm in the face of risk) ---------- */
+#protection{background:var(--charcoal);--accent:#FBC9B8;overflow:clip}
+.pr-hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:clamp(100px,14vh,160px) var(--pad)}
+.pr-bg{position:absolute;inset:0;background:linear-gradient(90deg,rgba(40,44,52,.94) 0%,rgba(40,44,52,.78) 46%,rgba(40,44,52,.35) 100%),url(../assets/img/boat.jpg) 60% 50%/cover no-repeat}
+.pr-copy{position:relative;max-width:min(62ch,100%)}
+.pr-copy h2{font-size:min(calc((100vw - 2 * var(--pad)) / 10.6),160px);margin:.14em 0 .3em;color:#fff;line-height:1.02}
+.pr-copy .lede{max-width:30ch;color:#fff}
+.pr-ask{background:var(--paper);color:var(--ink);padding:clamp(80px,12vh,150px) var(--pad)}
+.pr-ask .eyebrow{color:var(--ivy)}
+.pr-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:clamp(26px,5vh,56px)}
+.pr-head h3{font-size:min(calc((100vw - 2 * var(--pad)) / 5.6),130px);color:var(--ivy);line-height:1}
+.pr-head h3 em{color:var(--ink);font-size:1em;text-transform:none}
+.pr-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,80px);align-items:start}
+.pr-list{border-top:1px solid rgba(0,0,0,.2)}
+.pr-list button{appearance:none;background:none;border:0;border-bottom:1px solid rgba(0,0,0,.2);width:100%;display:grid;grid-template-columns:2.6em 1fr;gap:12px;align-items:baseline;text-align:left;padding:clamp(14px,2vh,22px) 6px;cursor:pointer;color:var(--ink);font:400 clamp(17px,1.5vw,25px)/1.25 var(--f-e);letter-spacing:-.01em;transition:padding-left .35s var(--ease),background .3s}
+.pr-list button b{font:700 11px/1 var(--f-d);letter-spacing:.1em;color:var(--ivy)}
+.pr-list button:hover{padding-left:14px}
+.pr-list button[aria-pressed="true"]{background:var(--charcoal);color:#fff;padding-left:16px;box-shadow:inset 4px 0 0 var(--butter)}
+.pr-list button[aria-pressed="true"] b{color:var(--butter)}
+.pr-panel{position:sticky;top:12vh;background:var(--charcoal);color:#fff;border-radius:6px;padding:clamp(26px,3.2vw,56px);display:flex;flex-direction:column;gap:clamp(12px,2vh,20px);min-height:clamp(320px,50vh,540px)}
+.pr-panel .tag{font:600 var(--t-label)/1 var(--f-b);letter-spacing:.24em;text-transform:uppercase;color:var(--butter)}
+.pr-panel h4{font-family:var(--f-e);font-weight:200;font-size:clamp(28px,3.2vw,54px);line-height:1.08;letter-spacing:-.02em;color:#fff}
+.pr-body{display:flex;flex-direction:column;gap:clamp(10px,1.6vh,16px);animation:swap .6s var(--ease)}
+.pr-body p{font-size:clamp(14px,1.1vw,18px);line-height:1.55;color:rgba(255,255,255,.92);max-width:56ch}
+.pr-body ul{list-style:none;display:flex;flex-direction:column;gap:.55em}
+.pr-body li{font-size:clamp(14px,1.1vw,18px);line-height:1.5;color:rgba(255,255,255,.92);padding-left:1.1em;position:relative;max-width:60ch}
+.pr-body li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.pr-body p.after{font-family:var(--f-e);font-weight:200;font-size:clamp(20px,1.9vw,30px);line-height:1.2;color:var(--accent)}
+.pr-close{background:var(--ivy-ink);padding:clamp(80px,13vh,160px) var(--pad);display:flex;flex-direction:column;gap:clamp(16px,3vh,34px)}
+.pr-close p{font-size:clamp(26px,3.4vw,58px);line-height:1.2;max-width:26ch;color:#fff;margin:0}
+.pr-close p+p{color:var(--butter)}
+@media (max-width:900px){
+  .pr-grid{grid-template-columns:1fr}
+  .pr-panel{position:relative;top:auto;min-height:0}
+  .pr-bg{background:linear-gradient(180deg,rgba(40,44,52,.9),rgba(40,44,52,.7)),url(../assets/img/boat.jpg) 60% 50%/cover no-repeat}
+}
+
 /* ---------- mobile ---------- */
 @media (max-width:900px){
   .rail{display:none}.chapnow{display:none}
