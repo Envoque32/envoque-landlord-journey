@@ -277,5 +277,35 @@ window.HB = {
         lead2: "We deliver:", li2: ["Premium guest experiences", "Owner dashboards and reporting", "Short- and mid-term flexibility", "Fast income activation between long-term leases"],
         more: ["For landlords looking to experiment with yield, diversify risk, or create lifestyle availability, this division offers flexibility and brand consistency."] }
     ]
+  },
+  /* Chapter 8: Behind the scenes and the Matrix. Copy from print p50 to 53. Matrix lists are NOT row-paired in print, so they are kept as two lists. */
+  behind: {
+    head: "How it works for you.",
+    seen: "What you see as a landlord is just the beginning.",
+    lede: "Behind the scenes, your Ènvoque team is operating with precision, care, and rhythm, ensuring your investment is not just managed, but advanced.",
+    from: "From the moment your property is onboarded, we’re:",
+    duties: [
+      "Conducting macro and micro market reviews to ensure strategic positioning",
+      "Monitoring legislation changes, compliance updates, and new landlord obligations",
+      "Performing real-time profit and yield analysis to guide decisions before they’re needed",
+      "Logging and tracking OH&S requirements for property safety and legal compliance",
+      "Strategising tenant placement and rent positioning",
+      "Coordinating trades to align with launch or upgrade timelines",
+      "Running real-time compliance checks",
+      "Documenting everything inside Ailo, from tenant notes to maintenance threads",
+      "Tracking rent daily and managing arrears before they become problems",
+      "Logging inspections with photos, notes, and pattern detection for repeat issues",
+      "Reviewing your asset’s performance quietly, and bringing you the insight only when it matters most",
+      "Tagging your property for future moments: EOFY prep, refinance windows, tax deductions, LEGENDS eligibility"
+    ],
+    unseen: "You may not see it all, but every part of Ènvoque is designed to work harmoniously, invisibly, and professionally on your behalf.",
+    triad: ["We don’t just react. We anticipate.", "We don’t just report. We interpret.", "We don’t just manage. We lead."],
+    matrixHead: "The matrix.",
+    matrixSub: "Service comparison",
+    matrixLede: "When choosing a property management partner, it’s not just about who collects the rent. It’s about who curates the experience.",
+    matrixIntro: "Here’s how Ènvoque compares to the traditional model:",
+    trad: { h: "Traditional property management", li: ["Focus on rent collection and routine tasks", "Siloed services, multiple handovers", "Minimal emotional or lifestyle connection", "Generic leasing, inspection and reporting tools", "Little to no integration with wealth-building strategy", "One-size-fits-all marketing and communication"] },
+    way: { h: "The Ènvoque way", li: ["Emotionally intelligent, high-touch client experience (LEGENDS, Concierge)", "Fully integrated divisions (PM, Sales, Wealth, Trades, Holiday Letting, Commercial)", "Ailo-powered transparency (live rent view, instant comms, EOFY docs)", "Investor-first mindset: depreciation, lending, refinance, growth strategy", "Gifting, recognition and community moments that make you feel seen", "Property stewardship over property management"] },
+    close: "Ènvoque isn’t just better. It’s different by design."
   }
 };

@@ -149,6 +149,38 @@
     show(0);
   }
 
+
+  /* ---------- behind the scenes: 12 duties light as you scroll, triad beats, matrix ---------- */
+  const BH = (window.HB && window.HB.behind) || null;
+  if (BH && $("#bhlist")) {
+    const ex = s => String(s).replace(/[&<>]/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[m]));
+    $("#bhseen").textContent = BH.seen; $("#bhlede").textContent = BH.lede; $("#bhfrom").textContent = BH.from; $("#bhunseen").textContent = BH.unseen;
+    $("#bhlist").innerHTML = BH.duties.map(d => `<li>${ex(d)}</li>`).join("");
+    $("#bhtriad").innerHTML = BH.triad.map(t => `<p>${ex(t)}</p>`).join("");
+    $("#mxlede").textContent = BH.matrixLede; $("#mxintro").textContent = BH.matrixIntro; $("#mxclose").textContent = BH.close;
+    $("#mxth").textContent = BH.trad.h; $("#mxwh").textContent = BH.way.h;
+    $("#mxtl").innerHTML = BH.trad.li.map((t, i) => `<li style="--i:${i}">${ex(t)}</li>`).join("");
+    $("#mxwl").innerHTML = BH.way.li.map((t, i) => `<li style="--i:${i}">${ex(t)}</li>`).join("");
+    const items = $$("#bhlist li"), n = items.length, num = $("#bhn"), work = $("#bhwork");
+    const tri = $$("#bhtriad p"), mx = $("#matrix");
+    const upd = () => {
+      const narrow = matchMedia("(max-width:900px)").matches;
+      let k;
+      if (narrow) {
+        k = 0; items.forEach((li, i) => { const on = li.getBoundingClientRect().top < innerHeight * 0.78; li.classList.toggle("on", on); if (on) k = i + 1; });
+      } else {
+        const r = work.getBoundingClientRect(), span = r.height - innerHeight;
+        const p = Math.max(0, Math.min(1, -r.top / Math.max(1, span)));
+        k = Math.round(p * n);
+        items.forEach((li, i) => li.classList.toggle("on", i < k));
+      }
+      num.textContent = String(k).padStart(2, "0");
+      tri.forEach(t => { const b = t.getBoundingClientRect(); t.classList.toggle("on", b.top < innerHeight * 0.72 && b.bottom > innerHeight * 0.1); });
+      const m = mx.getBoundingClientRect(); if (m.top < innerHeight * 0.55) mx.classList.add("in-view");
+    };
+    addEventListener("scroll", upd, { passive: true }); addEventListener("resize", upd); upd();
+  }
+
   /* ---------- investment specialist: lists + regions ---------- */
   const HBd = window.HB || {};
   const fill = (id, arr) => { const el = $(id); if (el) el.innerHTML = (arr || []).map(t => `<li>${t}</li>`).join(""); };
