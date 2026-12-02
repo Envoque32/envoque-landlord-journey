@@ -125,6 +125,30 @@
     show(0);
   }
 
+
+  /* ---------- client exclusives: division picker ---------- */
+  const EX = (window.HB && window.HB.exclusives) || null;
+  if (EX && $("#extabs")) {
+    const ex = s => String(s).replace(/[&<>]/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[m]));
+    const ul = a => a && a.length ? `<ul>${a.map(x => `<li>${ex(x)}</li>`).join("")}</ul>` : "";
+    $("#exhead").textContent = EX.head; $("#exlede").textContent = EX.lede; $("#exclose").textContent = EX.close[0];
+    const tabs = $("#extabs"), stage = $("#exstage");
+    tabs.innerHTML = EX.divs.map((d, i) => `<button type="button" role="tab" aria-selected="${i === 0}" data-i="${i}">${ex(d.name)}</button>`).join("");
+    const show = i => {
+      const d = EX.divs[i];
+      stage.style.setProperty("--xc", d.colour); $("#exclusives").style.setProperty("--xa", d.accent); stage.style.setProperty("--xa", d.accent);
+      $("#exnum").textContent = d.n; $("#expage").textContent = d.page; $("#exname").textContent = d.name; $("#exline").textContent = d.line;
+      const left = `<div class="ex-col">${d.paras.map(p => `<p>${ex(p)}</p>`).join("")}</div>`;
+      const right = `<div class="ex-col">${d.lead ? `<h4>${ex(d.lead)}</h4>` : ""}${ul(d.li)}${d.lead2 ? `<h4>${ex(d.lead2)}</h4>` : ""}${ul(d.li2)}${(d.more || []).map(p => `<p>${ex(p)}</p>`).join("")}</div>`;
+      const subs = (d.subs || []).map(s => `<div class="ex-col wide"><h4>${ex(s.h)}</h4><p>${ex(s.p)}</p>${s.p2 ? `<p>${ex(s.p2)}</p>` : ""}${ul(s.li)}${s.p3 ? `<p>${ex(s.p3)}</p>` : ""}</div>`).join("");
+      const cols = $("#excols"); cols.style.animation = "none"; void cols.offsetWidth; cols.style.animation = "";
+      cols.innerHTML = left + right + subs;
+      $$("button", tabs).forEach((b, k) => b.setAttribute("aria-selected", String(k === i)));
+    };
+    tabs.addEventListener("click", e => { const b = e.target.closest("button"); if (b) show(+b.dataset.i); });
+    show(0);
+  }
+
   /* ---------- investment specialist: lists + regions ---------- */
   const HBd = window.HB || {};
   const fill = (id, arr) => { const el = $(id); if (el) el.innerHTML = (arr || []).map(t => `<li>${t}</li>`).join(""); };
