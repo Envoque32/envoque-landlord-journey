@@ -307,5 +307,107 @@ window.HB = {
     trad: { h: "Traditional property management", li: ["Focus on rent collection and routine tasks", "Siloed services, multiple handovers", "Minimal emotional or lifestyle connection", "Generic leasing, inspection and reporting tools", "Little to no integration with wealth-building strategy", "One-size-fits-all marketing and communication"] },
     way: { h: "The Ènvoque way", li: ["Emotionally intelligent, high-touch client experience (LEGENDS, Concierge)", "Fully integrated divisions (PM, Sales, Wealth, Trades, Holiday Letting, Commercial)", "Ailo-powered transparency (live rent view, instant comms, EOFY docs)", "Investor-first mindset: depreciation, lending, refinance, growth strategy", "Gifting, recognition and community moments that make you feel seen", "Property stewardship over property management"] },
     close: "Ènvoque isn’t just better. It’s different by design."
+  },
+  /* Chapter 9: Glossary and close (p54 to 56). 21 terms as printed; Ailo typo fixed; inspection frequency 6 monthly per Troy. */
+  glossary: {
+    head: "Premium landlord jargon.",
+    sub: "Expanded glossary",
+    lede: "The terms in real estate can feel foreign, especially if this is your first time leasing out a property. We’ve created this glossary to make sure you’re never left in the dark.",
+    own: "This isn’t just industry language. It’s your language now, too.",
+    terms: [
+ {
+  "t": "Ailo",
+  "d": "Our live property portal where you can track rent, view maintenance, communicate, and download statements in real-time."
+ },
+ {
+  "t": "Arrears",
+  "d": "Rent that has not been paid on time. Ènvoque applies proactive, zero-tolerance procedures with respect and resolution."
+ },
+ {
+  "t": "Break lease",
+  "d": "When a tenant ends their lease before the agreed-upon end date. Fees may apply, and we manage this transition with speed and fairness."
+ },
+ {
+  "t": "Bond",
+  "d": "A security deposit paid by the tenant at the start of the lease, held by the NSW Rental Bond Board."
+ },
+ {
+  "t": "Condition report",
+  "d": "A legally required record of your property’s state at the start and end of the tenancy, used to protect your interest."
+ },
+ {
+  "t": "Depreciation schedule",
+  "d": "A tax document (often arranged via BMT) that allows you to claim deductions on the wear and tear of your property."
+ },
+ {
+  "t": "EOFY statement",
+  "d": "A full report provided at the end of financial year to support your tax claims and accounting."
+ },
+ {
+  "t": "Fair wear & tear",
+  "d": "The gradual deterioration of a property from normal use. This is not considered damage."
+ },
+ {
+  "t": "LEGENDS program",
+  "d": "Ènvoque’s signature recognition program that rewards respectful tenants and celebrates exceptional landlords."
+ },
+ {
+  "t": "NCAT",
+  "d": "NSW Civil and Administrative Tribunal. We represent you if there is a formal tenancy dispute."
+ },
+ {
+  "t": "Notice to vacate",
+  "d": "A written notice to end a tenancy, which must follow NSW legal guidelines."
+ },
+ {
+  "t": "OH&S",
+  "d": "Occupational Health & Safety. We help you ensure your property is safe, compliant, and legally protected."
+ },
+ {
+  "t": "Proactive maintenance",
+  "d": "Small, smart repairs and upgrades made before bigger issues develop, protecting your asset long term."
+ },
+ {
+  "t": "Property Pulse report",
+  "d": "A quarterly snapshot covering your asset’s health, market shifts, tenant performance, and opportunity flags."
+ },
+ {
+  "t": "Rent review (price improvement)",
+  "d": "A formal evaluation of your rental income compared to the current market. We manage this process and communicate all changes."
+ },
+ {
+  "t": "Routine inspection",
+  "d": "A 6 monthly property inspection where we check condition, maintenance, and tenant care. Photos and notes are provided."
+ },
+ {
+  "t": "Sales appraisal",
+  "d": "A valuation-style overview of your property’s sale potential, conducted if you’re exploring options to sell."
+ },
+ {
+  "t": "Styling for rent",
+  "d": "Optional service to help present your property in its best light to attract premium tenants."
+ },
+ {
+  "t": "Tenant application",
+  "d": "The screening process where prospective tenants are assessed before being recommended."
+ },
+ {
+  "t": "Trust account",
+  "d": "A regulated account where rent and bond monies are held, managed through Ailo for full compliance."
+ },
+ {
+  "t": "Yield",
+  "d": "The return you earn on your investment property, calculated from rental income relative to property value."
+ }
+],
+    close: {
+      site: "envoqueproperty.com.au",
+      a: ["This isn’t just", "property", "management."],
+      b: ["It’s investment stewardship,", "elevated."],
+      p: "We believe landlords deserve respect, transparency, and service that reflects their vision, not just monthly rent summaries.",
+      q: "Invest with intention. Partner with confidence. Leave a legacy.",
+      seen: ["With Ènvoque,", "you’re seen."],
+      r: ["Your asset is respected.", "Your goals are ours."]
+    }
   }
 };

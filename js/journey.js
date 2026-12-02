@@ -181,6 +181,35 @@
     addEventListener("scroll", upd, { passive: true }); addEventListener("resize", upd); upd();
   }
 
+
+  /* ---------- glossary: A to Z rail, live search, big entry ---------- */
+  const GL = (window.HB && window.HB.glossary) || null;
+  if (GL && $("#gllist")) {
+    const ex = s => String(s).replace(/[&<>]/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[m]));
+    $("#gllede").textContent = GL.lede; $("#glown").textContent = GL.own;
+    const C = GL.close; $("#clsite").textContent = C.site; $("#cla").innerHTML = C.a.map(ex).join("<br>"); $("#clb").innerHTML = C.b.map(ex).join("<br>");
+    $("#clp").textContent = C.p; $("#clq").textContent = C.q; $("#clseen").innerHTML = C.seen.map(ex).join("<br>"); $("#clr").innerHTML = C.r.map(ex).join("<br>");
+    const terms = GL.terms.map((t, i) => ({ ...t, i, L: t.t[0].toUpperCase() }));
+    const have = new Set(terms.map(t => t.L));
+    const rail = $("#glrail"), list = $("#gllist"), q = $("#glq");
+    rail.innerHTML = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map(l => `<button type="button" data-l="${l}" aria-selected="false"${have.has(l) ? "" : " disabled"} aria-label="${l}${have.has(l) ? "" : ", no terms"}">${l}</button>`).join("");
+    let cur = 0, letter = "";
+    const card = t => { $("#gllet").textContent = t.L; $("#glterm").textContent = t.t; $("#gldef").textContent = t.d; };
+    const draw = () => {
+      const needle = q.value.trim().toLowerCase();
+      const shown = terms.filter(t => (!letter || t.L === letter) && (!needle || t.t.toLowerCase().includes(needle) || t.d.toLowerCase().includes(needle)));
+      list.innerHTML = shown.length ? shown.map(t => `<li><button type="button" data-i="${t.i}" aria-selected="${t.i === cur}">${ex(t.t)}<em>${t.L}</em></button></li>`).join("") : `<li class="gl-empty">No term matches that. Try another word.</li>`;
+      $("#glcount").textContent = `${shown.length} of ${terms.length} terms`;
+      $$("button", rail).forEach(b => b.setAttribute("aria-selected", String(b.dataset.l === letter)));
+      if (shown.length && !shown.some(t => t.i === cur)) { cur = shown[0].i; $$("button", list).forEach((b, k) => b.setAttribute("aria-selected", String(k === 0))); }
+      if (shown.length) card(terms[cur]);
+    };
+    list.addEventListener("click", e => { const b = e.target.closest("button[data-i]"); if (!b) return; cur = +b.dataset.i; $$("button", list).forEach(x => x.setAttribute("aria-selected", String(x === b))); card(terms[cur]); });
+    rail.addEventListener("click", e => { const b = e.target.closest("button"); if (!b || b.disabled) return; letter = letter === b.dataset.l ? "" : b.dataset.l; draw(); });
+    q.addEventListener("input", draw);
+    draw();
+  }
+
   /* ---------- investment specialist: lists + regions ---------- */
   const HBd = window.HB || {};
   const fill = (id, arr) => { const el = $(id); if (el) el.innerHTML = (arr || []).map(t => `<li>${t}</li>`).join(""); };
